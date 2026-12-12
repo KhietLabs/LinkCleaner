@@ -6,6 +6,10 @@ Preview a link before you share it. Remove common tracking parameters, inspect s
 
 [Download the latest release](https://github.com/KhietLabs/LinkCleaner/releases/latest) · [Help](https://khietlabs.github.io/linkcleaner/) · [Privacy](https://khietlabs.github.io/linkcleaner/privacy.html)
 
+**[Download LinkCleaner 0.1.1 ZIP](https://github.com/KhietLabs/LinkCleaner/releases/download/v0.1.1/LinkCleaner-0.1.1.zip)** · [Release notes](CHANGELOG.md) · [Hướng dẫn tiếng Việt](https://khietlabs.github.io/linkcleaner/vi.html)
+
+<a href="https://khietlabs.github.io/linkcleaner/"><img src="https://khietlabs.github.io/linkcleaner.png" width="390" alt="Preview the destination and compare the original link with the cleaned URL. Vietnamese interface."></a>
+
 ## Install the unpacked extension
 
 1. Download **LinkCleaner-0.1.1.zip** under release assets. The automatically generated source archives contain documentation only.
@@ -34,3 +38,5 @@ SHA-256 for LinkCleaner-0.1.1.zip
 `a520a6ac7039fec039334d7ba760e4fe48dc2ab58ad380d7a802a2d33d17320d`
 
 Copyright © 2026 KhietLabs. All rights reserved. Free to install and use.
+
+[KhietLabs catalog](https://khietlabs.github.io/) · [Danh mục sản phẩm](https://khietlabs.github.io/vi.html)
