@@ -4,13 +4,19 @@
 
 Preview a link before you share it. Remove common tracking parameters, inspect supported redirects or keep the original address. Add an exact host to exceptions to leave its links untouched. LinkCleaner runs locally and only opens a destination when you choose **Open**.
 
-[Download the latest release](https://github.com/KhietLabs/LinkCleaner/releases/latest) · [Help](https://khietlabs.github.io/linkcleaner/) · [Privacy](https://khietlabs.github.io/linkcleaner/privacy.html)
+**[Install on Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/ndahmckhcgojhiiikgcahkmpdkmkpjmi)** · [Help](https://khietlabs.github.io/linkcleaner/) · [Privacy](https://khietlabs.github.io/linkcleaner/privacy.html)
 
 **[Download LinkCleaner 0.1.1 ZIP](https://github.com/KhietLabs/LinkCleaner/releases/download/v0.1.1/LinkCleaner-0.1.1.zip)** · [Release notes](CHANGELOG.md) · [Hướng dẫn tiếng Việt](https://khietlabs.github.io/linkcleaner/vi.html)
 
 <a href="https://khietlabs.github.io/linkcleaner/"><img src="https://khietlabs.github.io/linkcleaner.png" width="390" alt="Preview the destination and compare the original link with the cleaned URL. Vietnamese interface."></a>
 
-## Install the unpacked extension
+## Install from Microsoft Edge Add-ons
+
+Open the [KhietLabs LinkCleaner listing](https://microsoftedge.microsoft.com/addons/detail/ndahmckhcgojhiiikgcahkmpdkmkpjmi), choose **Get** and review the permissions. If you already use an unpacked copy, avoid running two copies. Settings from a different installation may stay separate.
+
+Trên Microsoft Edge, mở trang tiện ích KhietLabs LinkCleaner ở trên, chọn **Tải** và kiểm tra các quyền. Nếu đang dùng bản cài thủ công, tránh bật cả hai bản cùng lúc. Cài đặt của hai bản có thể khác nhau.
+
+## Manual ZIP installation for Chrome or Edge
 
 1. Download **LinkCleaner-0.1.1.zip** under release assets. The automatically generated source archives contain documentation only.
 2. Extract the ZIP to a new folder you intend to keep. Locate the directory containing `manifest.json`.
