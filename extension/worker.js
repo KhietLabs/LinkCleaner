@@ -1,17 +1,25 @@
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.removeAll(() =>
+  const vi = chrome.i18n.getUILanguage().startsWith("vi");
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: "copy-clean",
+      contexts: ["link"],
+      title: vi
+        ? "Làm sạch & sao chép liên kết (LinkCleaner)"
+        : "Clean & copy link (LinkCleaner)",
+    });
     chrome.contextMenus.create({
       id: "inspect",
       contexts: ["link"],
-      title: chrome.i18n.getUILanguage().startsWith("vi")
-        ? "Kiểm tra liên kết trong LinkCleaner"
-        : "Inspect link in LinkCleaner",
-    }),
-  );
+      title: vi
+        ? "Kiểm tra bảo mật liên kết trong LinkCleaner"
+        : "Inspect link security in LinkCleaner",
+    });
+  });
 });
 chrome.contextMenus.onClicked.addListener(async (info) => {
   if (
-    info.menuItemId !== "inspect" ||
+    (info.menuItemId !== "inspect" && info.menuItemId !== "copy-clean") ||
     !info.linkUrl ||
     !/^https?:\/\//i.test(info.linkUrl)
   )
@@ -20,7 +28,11 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
   const id = crypto.randomUUID(),
     key = "draft-" + id;
   await chrome.storage.session.set({
-    [key]: { value: info.linkUrl, expires: Date.now() + 60000 },
+    [key]: {
+      value: info.linkUrl,
+      autoCopy: info.menuItemId === "copy-clean",
+      expires: Date.now() + 60000,
+    },
   });
   try {
     await chrome.tabs.create({

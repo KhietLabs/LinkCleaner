@@ -8,7 +8,10 @@
   </head>
   <body>
     <header>
-      <h1><small>KhietLabs</small> LinkCleaner</h1>
+      <div class="brand-title">
+        <span class="badge-brand">KHIETLABS · SECURITY v0.3</span>
+        <h1>LinkCleaner</h1>
+      </div>
       <select id="lang" aria-label="Language / Ngôn ngữ">
         <option value="auto">Auto</option>
         <option value="en">EN</option>
@@ -16,34 +19,52 @@
       </select>
     </header>
     <main>
-      <label for="source" data-i="source"></label
-      ><textarea id="source" rows="3" spellcheck="false" dir="ltr"></textarea>
-      <label class="checkbox"
-        ><input type="checkbox" id="unwrap" /><span data-i="unwrap"></span
-      ></label>
-      <label for="result" data-i="result"></label
-      ><textarea id="result" rows="3" readonly dir="ltr"></textarea>
-      <p id="security" class="security" role="status"></p>
-      <p id="summary" role="status"></p>
-      <p id="redirect"></p>
-      <div class="actions">
-        <button id="copy" data-i="copy" disabled></button
-        ><button id="open" data-i="open" disabled></button
-        ><button id="undo" data-i="undo" disabled></button>
+      <div class="samples">
+        <span class="samples-label" data-i="trySample"></span>
+        <button type="button" class="chip" data-sample="tracker" data-i="sampleTracker"></button>
+        <button type="button" class="chip" data-sample="redirect" data-i="sampleRedirect"></button>
+        <button type="button" class="chip chip-warn" data-sample="phishing" data-i="samplePhishing"></button>
       </div>
+
+      <div class="field-card">
+        <div class="field-head">
+          <label for="source" data-i="source"></label>
+          <button type="button" id="trustCurrent" class="ghost-mini" hidden></button>
+        </div>
+        <textarea id="source" rows="2" spellcheck="false" dir="ltr" placeholder="https://..."></textarea>
+        <label class="checkbox">
+          <input type="checkbox" id="unwrap" checked />
+          <span data-i="unwrap"></span>
+        </label>
+      </div>
+
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      <p id="security" class="security" role="status"></p>
+
+      <div class="field-card result-card">
+        <label for="result" data-i="result"></label>
+        <textarea id="result" rows="2" readonly dir="ltr"></textarea>
+        <p id="summary" class="summary" role="status"></p>
+        <p id="redirect" class="redirect-note"></p>
+      </div>
+
+      <div class="actions">
+        <button id="copy" class="btn-primary" data-i="copy" disabled></button>
+        <button id="open" data-i="open" disabled></button>
+        <button id="undo" data-i="undo" disabled></button>
+      </div>
+
+      <p id="notice" class="notice" role="status"></p>
+
       <details>
         <summary data-i="exceptions"></summary>
-        <label for="host" data-i="host"></label>
+        <label for="host" class="sub-label" data-i="host"></label>
         <div class="add">
-          <input
-            id="host"
-            spellcheck="false"
-            placeholder="example.org"
-          /><button id="add" data-i="add"></button>
+          <input id="host" spellcheck="false" placeholder="docs.example.org" />
+          <button id="add" data-i="add"></button>
         </div>
         <ul id="hosts"></ul>
       </details>
-      <p id="notice" role="status"></p>
     </main>
     <script type="module" src="panel.mjs"></script>
   </body>
