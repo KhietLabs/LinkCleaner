@@ -1,4 +1,4 @@
-﻿# KhietLabs LinkCleaner
+# KhietLabs LinkCleaner
 
 **Free desktop extension for Chrome and Microsoft Edge** · English and Vietnamese
 
@@ -6,12 +6,12 @@ Preview a link before you share it. Remove common tracking parameters, inspect s
 
 **[Install on Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/ndahmckhcgojhiiikgcahkmpdkmkpjmi)** · [Help](https://khietlabs.github.io/linkcleaner/) · [Privacy](https://khietlabs.github.io/linkcleaner/privacy.html)
 
-**[Download LinkCleaner 0.2.0 ZIP](https://github.com/KhietLabs/LinkCleaner/releases/download/v0.2.0/LinkCleaner-0.2.0.zip)** · [Release notes](CHANGELOG.md) · [Hướng dẫn tiếng Việt](https://khietlabs.github.io/linkcleaner/vi.html)
+**[Download LinkCleaner 0.3.0 ZIP](https://github.com/KhietLabs/LinkCleaner/releases/download/v0.3.0/LinkCleaner-0.3.0.zip)** · [Release notes](CHANGELOG.md) · [Hướng dẫn tiếng Việt](https://khietlabs.github.io/linkcleaner/vi.html)
 
 <a href="https://khietlabs.github.io/linkcleaner/"><img src="https://khietlabs.github.io/linkcleaner.png" width="390" alt="Preview the destination and compare the original link with the cleaned URL. Vietnamese interface."></a>
 
 
-## Security & Anti-Phishing Heuristics (v0.2.0)
+## Security & Anti-Phishing Heuristics (v0.3.0)
 
 LinkCleaner evaluates links **100% locally in your browser** (zero network telemetry) and surfaces immediate risk indicators before you copy or open a URL:
 - **High Risk:** IDN Punycode homograph domains (xn--...), deceptive brand/TLD subdomains (e.g. login.brand.com.attacker.xyz), and direct executable/script downloads (.exe, .msi, .scr, .ps1, .bat, .apk).
@@ -26,7 +26,7 @@ Trên Microsoft Edge, mở trang tiện ích KhietLabs LinkCleaner ở trên, ch
 
 ## Manual ZIP installation for Chrome or Edge
 
-1. Download **LinkCleaner-0.2.0.zip** under release assets. The automatically generated source archives contain documentation only.
+1. Download **LinkCleaner-0.3.0.zip** under release assets. The automatically generated source archives contain documentation only.
 2. Extract the ZIP to a new folder you intend to keep. Locate the directory containing `manifest.json`.
 3. In Chrome open `chrome://extensions`. In Edge open `edge://extensions`. If your browser permits local extensions, turn on **Developer mode**, select **Load unpacked** and choose that directory. Only load software you trust. Respect managed browser restrictions.
 4. Open the extension toolbar on an HTTP or HTTPS page. Review the proposed result and select **Copy**. For a first test, paste `https://example.org/read?id=7&utm_source=demo#top`. The result should be `https://example.org/read?id=7#top`.
@@ -37,7 +37,7 @@ Recognized signed and authentication links are preserved. The list is incomplete
 
 ## Cài đặt và sử dụng
 
-Tải miễn phí **LinkCleaner-0.2.0.zip** trong mục **Assets** của [bản phát hành](https://github.com/KhietLabs/LinkCleaner/releases/latest). Giải nén vào một thư mục cố định. Hai gói mã nguồn GitHub tạo tự động chỉ chứa tài liệu.
+Tải miễn phí **LinkCleaner-0.3.0.zip** trong mục **Assets** của [bản phát hành](https://github.com/KhietLabs/LinkCleaner/releases/latest). Giải nén vào một thư mục cố định. Hai gói mã nguồn GitHub tạo tự động chỉ chứa tài liệu.
 
 Mở `chrome://extensions` hoặc `edge://extensions`. Nếu trình duyệt cho phép, bật chế độ dành cho nhà phát triển, chọn tải tiện ích đã giải nén rồi chọn thư mục chứa `manifest.json`. Đây là bản cài thủ công và không tự cập nhật.
 
@@ -47,7 +47,7 @@ Mở tiện ích trên thanh công cụ hoặc nhấp phải vào một liên k�
 
 ## Package verification
 
-SHA-256 for LinkCleaner-0.2.0.zip
+SHA-256 for LinkCleaner-0.3.0.zip
 
 `f62bb019a34da03dbf91ddce3d4eacbbd29c81c9b19a81c35799b3885aa9590e`
 
