@@ -1,0 +1,16 @@
+{
+  "name": "khietlabs-linkcleaner",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python tools/package.py",
+    "test": "node --test tests/clean.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "lint": "prettier --check extension tests"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "prettier": "3.8.0"
+  }
+}

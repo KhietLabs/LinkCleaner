@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KhietLabs LinkCleaner</title>
+    <link href="panel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <h1><small>KhietLabs</small> LinkCleaner</h1>
+      <select id="lang" aria-label="Language / Ngôn ngữ">
+        <option value="auto">Auto</option>
+        <option value="en">EN</option>
+        <option value="vi">VI</option>
+      </select>
+    </header>
+    <main>
+      <label for="source" data-i="source"></label
+      ><textarea id="source" rows="3" spellcheck="false" dir="ltr"></textarea>
+      <label class="checkbox"
+        ><input type="checkbox" id="unwrap" /><span data-i="unwrap"></span
+      ></label>
+      <label for="result" data-i="result"></label
+      ><textarea id="result" rows="3" readonly dir="ltr"></textarea>
+      <p id="security" class="security" role="status"></p>
+      <p id="summary" role="status"></p>
+      <p id="redirect"></p>
+      <div class="actions">
+        <button id="copy" data-i="copy" disabled></button
+        ><button id="open" data-i="open" disabled></button
+        ><button id="undo" data-i="undo" disabled></button>
+      </div>
+      <details>
+        <summary data-i="exceptions"></summary>
+        <label for="host" data-i="host"></label>
+        <div class="add">
+          <input
+            id="host"
+            spellcheck="false"
+            placeholder="example.org"
+          /><button id="add" data-i="add"></button>
+        </div>
+        <ul id="hosts"></ul>
+      </details>
+      <p id="notice" role="status"></p>
+    </main>
+    <script type="module" src="panel.mjs"></script>
+  </body>
+</html>

@@ -1,12 +1,12 @@
-# KhietLabs LinkCleaner releases
+﻿# KhietLabs LinkCleaner releases
+
+## [0.2.0](https://github.com/KhietLabs/LinkCleaner/releases/tag/v0.2.0) — Security & Anti-Phishing Edition
+
+- **Phishing & Homograph Detection:** Local heuristic scanner detects IDN Punycode lookalike domains (`xn--`), deceptive embedded-TLD subdomains, direct executable/script payload URLs, raw IP hosts, non-standard ports, and unencrypted HTTP links.
+- **Expanded Redirect & Tracker Coverage:** Unwraps Microsoft Outlook SafeLinks, Reddit, Steam, and Tumblr redirectors alongside Google/Facebook/YouTube; strips HubSpot, Marketo, LinkedIn, X/Twitter, and Yandex tracking parameters while preserving OAuth/SAML/AWS signed URLs.
+- **Open Source Tree:** Full Manifest V3 ESM source (extension/) and automated unit test suite (
+ode --test tests/clean.test.mjs).
 
 ## [0.1.1](https://github.com/KhietLabs/LinkCleaner/releases/tag/v0.1.1)
 
-First public GitHub release for desktop Chrome and Edge, with English and Vietnamese controls.
-
-- Remove common tracking parameters and review supported redirect destinations.
-- Keep the original link or save exact-host exceptions. Copy or open the selected result.
-
-Install the named ZIP manually. The browser does not fetch updates for this build. [Installation and checksum](README.md) · [Hướng dẫn cài đặt](https://khietlabs.github.io/linkcleaner/vi.html)
-
-© 2026 KhietLabs. All rights reserved.
+- Initial public release for desktop Chrome and Microsoft Edge (EN/VI).
