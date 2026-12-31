@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assessSecurity, cleanURL, host } from "../extension/clean.mjs";
+import { assessSecurity, cleanInput, cleanURL, host } from "../extension/clean.mjs";
+import { renderQrSvg } from "../extension/qr.mjs";
+
+test("bulk message cleaning strips trackers across multiple links and renders offline SVG QR", () => {
+  const msg = "Check https://example.org/a?id=1&utm_source=fb and https://docs.example.org/b?fbclid=xyz123!";
+  const res = cleanInput(msg);
+  assert.equal(res.bulkCount, 2);
+  assert.equal(res.cleaned, "Check https://example.org/a?id=1 and https://docs.example.org/b!");
+  assert.deepEqual(res.removed, ["utm_source", "fbclid"]);
+
+  const svg = renderQrSvg("https://khietlabs.github.io/linkcleaner/");
+  assert.ok(svg.startsWith("<svg ") && svg.includes("<path ") && svg.endsWith("</svg>"));
+});
 
 test("preserves byte representation of unrelated repeated parameters and fragments", () => {
   assert.equal(

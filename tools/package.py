@@ -8,6 +8,7 @@ version = json.loads((source / "manifest.json").read_text())["version"]
 expected = {
     "manifest.json",
     "clean.mjs",
+    "qr.mjs",
     "panel.css",
     "panel.html",
     "panel.mjs",

@@ -190,3 +190,50 @@ export function cleanURL(input, { allowed = [], unwrap = false } = {}) {
     security: assessSecurity(!unwrap && redirects.length ? targetForRisk : cleaned),
   };
 }
+
+const RANK = { safe: 0, caution: 1, high: 2 };
+export function cleanInput(input, opts = {}) {
+  if (typeof input !== "string" || !input.trim()) throw Error("url");
+  try {
+    return { ...cleanURL(input, opts), bulkCount: 1 };
+  } catch (singleErr) {
+    const matches = [...input.matchAll(/https?:\/\/[^\s<>"')\]]+/gi)];
+    if (!matches.length) throw singleErr;
+    let cursor = 0,
+      out = "",
+      validLinks = 0,
+      worst = "safe";
+    const removed = [],
+      redirects = [],
+      signals = new Set();
+    for (const m of matches) {
+      const raw = m[0];
+      const trailing = raw.match(/[.,;:!?]+$/)?.[0] ?? "";
+      const candidate = trailing ? raw.slice(0, -trailing.length) : raw;
+      out += input.slice(cursor, m.index);
+      try {
+        const res = cleanURL(candidate, opts);
+        validLinks++;
+        out += res.cleaned + trailing;
+        removed.push(...res.removed);
+        redirects.push(...res.redirects);
+        if (RANK[res.security.level] > RANK[worst]) worst = res.security.level;
+        for (const s of res.security.signals) signals.add(s);
+      } catch {
+        out += raw;
+      }
+      cursor = m.index + raw.length;
+    }
+    out += input.slice(cursor);
+    if (!validLinks) throw singleErr;
+    return {
+      original: input,
+      cleaned: out,
+      removed,
+      reason: removed.length || out !== input ? "changed" : "unchanged",
+      redirects,
+      security: { level: worst, signals: [...signals] },
+      bulkCount: validLinks,
+    };
+  }
+}

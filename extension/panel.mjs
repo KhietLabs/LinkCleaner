@@ -1,4 +1,5 @@
-import { cleanURL, host } from "./clean.mjs";
+import { cleanInput, host } from "./clean.mjs";
+import { renderQrSvg } from "./qr.mjs";
 const SAMPLES = {
   tracker:
     "https://github.com/KhietLabs/KhietLabs-Ops?utm_source=newsletter&utm_medium=email&utm_campaign=q4_launch&fbclid=IwAR3x9demo#architecture",
@@ -22,7 +23,13 @@ const words = {
     "Bóc đích chuyển hướng đã kiểm tra (Google, SafeLinks)",
   ],
   result: ["Clean URL ready to share", "Liên kết sạch để chia sẻ"],
-  copy: ["Copy Clean URL", "Sao chép liên kết"],
+  copy: ["Copy Clean", "Sao chép"],
+  qrBtn: ["📱 QR", "📱 Mã QR"],
+  qrCaption: [
+    "100% Offline QR · Generated locally in memory (0 network calls)",
+    "Mã QR Offline 100% · Tạo trực tiếp tại máy (không gửi mạng)",
+  ],
+  bulkLinks: ["links cleaned", "liên kết đã dọn"],
   open: ["Open", "Mở"],
   undo: ["Original", "Bản gốc"],
   exceptions: ["Trusted site exceptions", "Danh sách trang ngoại lệ"],
@@ -89,16 +96,21 @@ function renderMetrics() {
   box.replaceChildren();
   if (!data) return;
   const activeUrl = original ? data.original : data.cleaned;
-  let parsed;
-  try {
-    parsed = new URL(activeUrl);
-  } catch {
-    return;
+  if (data.bulkCount > 1) {
+    const bp = document.createElement("span");
+    bp.className = "pill pill-emerald";
+    bp.textContent = `${data.bulkCount} ${t("bulkLinks")}`;
+    box.append(bp);
+  } else {
+    let parsed;
+    try {
+      parsed = new URL(activeUrl);
+      const hostPill = document.createElement("span");
+      hostPill.className = "pill";
+      hostPill.textContent = parsed.protocol.replace(":", "").toUpperCase() + " · " + parsed.hostname;
+      box.append(hostPill);
+    } catch {}
   }
-  const hostPill = document.createElement("span");
-  hostPill.className = "pill";
-  hostPill.textContent = parsed.protocol.replace(":", "").toUpperCase() + " · " + parsed.hostname;
-  box.append(hostPill);
 
   if (!original && data.removed.length > 0) {
     const tr = document.createElement("span");
@@ -128,7 +140,7 @@ function render() {
     .forEach((n) => (n.textContent = t(n.dataset.i)));
   $("lang").value = lang;
   try {
-    data = cleanURL($("source").value, {
+    data = cleanInput($("source").value, {
       allowed,
       unwrap: $("unwrap").checked,
     });
@@ -149,8 +161,11 @@ function render() {
     $("redirect").textContent = data.redirects
       .map((r) => t("destination") + ": " + r.from + " → " + new URL(r.destination).hostname)
       .join("\n");
-    const currentHost = new URL(data.cleaned).hostname;
-    const canTrust = currentHost && !allowed.includes(currentHost) && sec.level === "safe";
+    let currentHost = "";
+    if (data.bulkCount === 1) {
+      try { currentHost = new URL(data.cleaned).hostname; } catch {}
+    }
+    const canTrust = Boolean(currentHost) && !allowed.includes(currentHost) && sec.level === "safe";
     $("trustCurrent").hidden = !canTrust;
     $("trustCurrent").textContent = t("trustHost");
     $("trustCurrent").onclick = () => changeHost(currentHost, true);
@@ -164,7 +179,13 @@ function render() {
     $("trustCurrent").hidden = true;
   }
   renderMetrics();
-  $("copy").disabled = $("open").disabled = !data;
+  const singleValid = Boolean(data && data.bulkCount === 1);
+  $("copy").disabled = !data;
+  $("open").disabled = !singleValid;
+  const qrSvg = singleValid && data.security?.level !== "high" ? renderQrSvg(original ? data.original : data.cleaned) : "";
+  $("qrBtn").disabled = !qrSvg;
+  if (!qrSvg) $("qrCard").hidden = true;
+  else if (!$("qrCard").hidden) $("qrSvgWrap").innerHTML = qrSvg;
   $("undo").disabled = !data || original || data.original === data.cleaned;
   $("hosts").replaceChildren(
     ...allowed.map((name) => {
@@ -225,6 +246,13 @@ $("copy").onclick = async () => {
     $("result").select();
     $("notice").textContent = t("failed");
   }
+};
+$("qrBtn").onclick = () => {
+  if (!data || data.bulkCount !== 1) return;
+  const svg = renderQrSvg(original ? data.original : data.cleaned);
+  if (!svg) return;
+  $("qrSvgWrap").innerHTML = svg;
+  $("qrCard").hidden = !$("qrCard").hidden;
 };
 $("open").onclick = async () => {
   if (data)

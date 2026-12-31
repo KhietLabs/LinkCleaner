@@ -309,6 +309,26 @@ p:empty {
   font-weight: 650;
   text-align: center;
 }
+.qr-card {
+  background: var(--card);
+  border: 1px solid var(--result-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+.qr-card[hidden] {
+  display: none;
+}
+.qr-caption {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
 details {
   background: var(--card);
   border: 1px solid var(--border);

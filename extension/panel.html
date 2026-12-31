@@ -9,7 +9,7 @@
   <body>
     <header>
       <div class="brand-title">
-        <span class="badge-brand">KHIETLABS · SECURITY v0.3</span>
+        <span class="badge-brand">KHIETLABS · SECURITY &amp; OFFLINE QR v0.4</span>
         <h1>LinkCleaner</h1>
       </div>
       <select id="lang" aria-label="Language / Ngôn ngữ">
@@ -50,8 +50,14 @@
 
       <div class="actions">
         <button id="copy" class="btn-primary" data-i="copy" disabled></button>
+        <button id="qrBtn" data-i="qrBtn" disabled></button>
         <button id="open" data-i="open" disabled></button>
         <button id="undo" data-i="undo" disabled></button>
+      </div>
+
+      <div id="qrCard" class="qr-card" hidden>
+        <div id="qrSvgWrap"></div>
+        <div class="qr-caption" data-i="qrCaption"></div>
       </div>
 
       <p id="notice" class="notice" role="status"></p>

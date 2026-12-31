@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "KhietLabs LinkCleaner",
-  "version": "0.3.0",
-  "description": "Strip tracking parameters, unwrap redirects, and detect Punycode/homograph phishing & unsafe URLs locally.",
+  "version": "0.4.0",
+  "description": "Strip tracking parameters (single URL or bulk chat text), generate 100% offline QR codes, unwrap redirects, and block IDN phishing locally.",
   "homepage_url": "https://khietlabs.github.io/linkcleaner/",
   "permissions": ["activeTab", "storage", "contextMenus"],
   "background": {
